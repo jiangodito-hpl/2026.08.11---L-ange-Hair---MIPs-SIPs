@@ -1,0 +1,504 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./Assets/Fonts/DMSans_18pt-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./Assets/Fonts/DMSans_18pt-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("./Assets/Fonts/DMSans_18pt-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Pitcher";
+  src: url("./Assets/Fonts/-PitcherRegular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter Promo";
+  src: url("./Assets/Fonts/Inter_18pt-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Inter Promo";
+  src: url("./Assets/Fonts/Inter_18pt-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Academy Filled";
+  src: url("./Assets/Fonts/AcademyFilled3D.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@theme {
+  --animate-pulsing: pulsing 1.5s infinite;
+
+  @keyframes pulsing {
+    0% {
+      transform: scale(1);
+    }
+
+    50% {
+      transform: scale(1.33);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "DM Sans", sans-serif;
+  letter-spacing: 0;
+}
+
+.app-wrapper {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #ffffff;
+  background-image: linear-gradient(#efebdf, #efebdf);
+  background-size: 100% 125px;
+  background-position: top center;
+  background-repeat: no-repeat;
+}
+
+.app {
+  position: absolute;
+  width: 420px;
+  height: 820px;
+  transform-origin: top left;
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.font-offer-date {
+  font-family: "Brandon Grotesk", sans-serif;
+}
+
+.hidden {
+  display: none;
+}
+
+.hero-header {
+  min-height: 116px;
+  padding-top: 33px;
+}
+
+.main-logo {
+  width: 78px;
+  height: auto;
+}
+
+.header-copy {
+  width: 280px;
+  margin-top: 15px;
+  color: #101010;
+  font-family: "DM Sans", sans-serif;
+  font-size: 21px;
+  font-weight: 400;
+  line-height: 1.16;
+  text-align: center;
+  letter-spacing: -1px;
+}
+
+.header-copy-strong {
+  width: 310px;
+  margin-top: 28px;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.app-picked:not(.app-revealed) .header-copy {
+  width: 352px;
+  margin-top: 27px;
+}
+
+.product-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+}
+
+.product {
+  position: absolute;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+}
+
+.product-sorbet {
+  left: -25px;
+  top: 140px;
+  width: 140px;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.22));
+}
+
+.product-spray {
+  right: -20px;
+  top: 265px;
+  width: 150px;
+  z-index: 3;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.2));
+}
+
+.app-revealed .product-sorbet {
+  left: -34px;
+  top: 133px;
+  width: 146px;
+}
+
+.app-revealed .product-spray {
+  right: -53px;
+  top: 249px;
+  width: 145px;
+}
+
+.app-revealed .product-dryer {
+  left: 62px;
+  bottom: 54px;
+  width: 390px;
+}
+
+.app-revealed .scratch-stage {
+  width: 318px;
+  height: 318px;
+  margin-top: 118px;
+}
+
+.app-revealed .scratch-promo-note {
+  transform: rotate(-4deg);
+}
+
+.product-dryer {
+  left: 60px;
+  bottom: 43px;
+  width: 400px;
+  filter: drop-shadow(0 18px 13px rgba(0, 0, 0, 0.24));
+}
+
+.back-school-title {
+  position: relative;
+  width: 100%;
+  margin-top: 16px;
+  text-align: center;
+  color: #fff9d9;
+}
+
+.back-school-copy {
+  font-family: "Academy Filled", serif;
+  font-size: 45px;
+  line-height: 0.9;
+  color: #f2dba9;
+  text-shadow:
+    0 2px 0 #29325f,
+    0 3px 0 #ffffff;
+}
+
+.sale-row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sale-copy {
+  font-family: "Pitcher", cursive;
+  font-size: 60px;
+  line-height: 0.85;
+  color: #ffffff;
+  transform: rotate(-4deg);
+}
+
+.sale-vector {
+  width: 160px;
+  height: auto;
+  margin-top: 10px;
+  object-fit: contain;
+  transform: rotate(-2deg);
+}
+
+.choose-copy {
+  width: 276px;
+  margin: 30px auto 4px;
+  color: #101010;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.16;
+  text-align: center;
+}
+
+.choose-copy span {
+  font-weight: 500;
+}
+
+.sticky-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 200px);
+  grid-template-rows: repeat(2, 190px);
+  column-gap: 0;
+  row-gap: 0;
+  width: 400px;
+  height: 380px;
+  margin-top: 60px;
+}
+
+.sticky-choice {
+  position: relative;
+  width: 200px;
+  height: 190px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sticky-choice:nth-child(1) {
+  z-index: 4;
+}
+
+.sticky-choice:nth-child(2) {
+  z-index: 3;
+  position: relative;
+  top: -65px;
+  left: -22px;
+}
+
+.sticky-choice:nth-child(3) {
+  z-index: 5;
+}
+
+.sticky-choice:nth-child(4) {
+  z-index: 2;
+}
+
+.sticky-choice:nth-child(4) img {
+  width: 210px;
+  position: relative;
+  top: -45px;
+  left: 15px;
+  transform: rotate(7deg);
+}
+
+.sticky-choice img {
+  width: 240px;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+}
+
+.sticky-choice:nth-child(1) img {
+  position: relative;
+  top: -20px;
+  left: 0px;
+}
+
+.sticky-choice:nth-child(3) img {
+  top: 10px;
+  position: relative;
+  width: 225px;
+  left: 5px;
+}
+
+.tap-hand {
+  position: absolute;
+  z-index: 5;
+  left: 68px;
+  top: 72px;
+  width: 92px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.16));
+}
+
+.scratch-stage {
+  position: relative;
+  width: 318px;
+  height: 318px;
+  margin-top: 118px;
+  touch-action: none;
+}
+
+.scratch-label {
+  position: absolute;
+  left: 50%;
+  top: -70px;
+  width: 310px;
+  color: #142748;
+  font-family: "Academy Filled", serif;
+  font-size: 29px;
+  line-height: 1;
+  text-align: center;
+  text-shadow:
+    0 2px 0 #29325f,
+    0 3px 0 #ffffff;
+  transform: translateX(-50%);
+  z-index: 8;
+  pointer-events: none;
+}
+
+.promo-note,
+.promo-note-img,
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.promo-note {
+  transform: rotate(2deg);
+}
+
+.promo-note-img {
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 14px 10px rgba(0, 0, 0, 0.24));
+}
+
+.scratch-promo-note {
+  transform: rotate(1deg);
+}
+
+.scratch-canvas {
+  z-index: 3;
+  touch-action: none;
+}
+
+.promo-copy {
+  position: absolute;
+  z-index: 2;
+  left: 49%;
+  top: 48%;
+  width: 100%;
+  color: #1c2a16;
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(-1deg);
+  pointer-events: none;
+}
+
+.promo-up-to,
+.promo-sitewide {
+  font-family: "Pitcher", cursive;
+  font-weight: 400;
+  line-height: 0.78;
+}
+
+.promo-up-to {
+  margin-left: -24px;
+  font-size: 65px;
+  position: relative;
+  top: -22px;
+  transform: rotate(-8deg);
+}
+
+.promo-main {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-top: -2px;
+}
+
+.promo-number {
+  font-family: "Inter Promo", sans-serif;
+  font-size: 120px;
+  font-weight: 800;
+  line-height: 0.82;
+}
+
+.promo-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-left: 4px;
+  margin-bottom: 9px;
+}
+
+.promo-percent {
+  font-family: "Inter Promo", sans-serif;
+  font-size: 65px;
+  font-weight: 900;
+  line-height: 0.8;
+}
+
+.promo-off {
+  font-family: "Inter Promo", sans-serif;
+  font-size: 45px;
+  font-weight: 900;
+  line-height: 0.78;
+}
+
+.promo-sitewide {
+  margin-top: -2px;
+  font-size: 70px;
+  transform: rotate(-3deg);
+}
+
+.scratch-hand {
+  position: absolute;
+  z-index: 7;
+  left: 156px;
+  top: 156px;
+  width: 88px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.18));
+}
+
+.scene-confetti {
+  position: absolute !important;
+  left: 50% !important;
+  top: -70px !important;
+  z-index: 11 !important;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.shine-effect {
+  position: absolute;
+  left: -150%;
+  top: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  animation: shine 0.85s ease-out forwards;
+  pointer-events: none;
+  z-index: 10;
+}
