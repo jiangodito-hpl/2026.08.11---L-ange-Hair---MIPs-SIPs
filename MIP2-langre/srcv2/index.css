@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+html,
+body {
+  background-color: #000000 !important;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+/* Exception to the "no custom CSS" rule (see CLAUDE.md): the dynamic
+   (JS-computed) date text needs Inter/700/Bold specifically, which isn't
+   Tailwind's default font stack — loading any custom font file requires
+   @font-face. */
+@font-face {
+  font-family: "Inter";
+  src: url("./assets/fonts/Inter-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Exception to the "no custom CSS" rule (see CLAUDE.md): the hardcoded
+   "SPIN TO REVEAL YOUR GIFT" heading uses Gelica Bold, which isn't
+   Tailwind's default font stack — loading any custom font file requires
+   @font-face. */
+@font-face {
+  font-family: "Gelica";
+  src: url("./assets/fonts/Fontspring-DEMO-gelica-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Exception to the "no custom CSS" rule (see CLAUDE.md): Tailwind ships no
+   scale-based pulse utility (animate-pulse only fades opacity, animate-ping
+   scales while fading to transparent), and a true grow/shrink CTA pulse
+   with no opacity change needs a transform keyframe. */
+@keyframes scale-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+.animate-scale-pulse {
+  animation: scale-pulse 1.2s ease-in-out infinite;
+}
+
+/* Exception to the "no custom CSS" rule (see CLAUDE.md): Tailwind ships no
+   in-place wobble/vibrate utility (animate-bounce translates vertically,
+   which reads as "jumping" rather than staying anchored in place). */
+@keyframes rotate-wobble {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-rotate-wobble {
+  animation: rotate-wobble 1.6s ease-in-out infinite;
+}
+
+/* Exception to the "no custom CSS" rule (see CLAUDE.md): Tailwind ships no
+   "tap" utility — the hand overlay next to the spin button needs a
+   press-toward-the-button motion (translate + scale down) to read as an
+   in-place tap gesture. */
+@keyframes hand-tap {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-12px, -12px) scale(0.94);
+  }
+}
+
+.animate-hand-tap {
+  animation: hand-tap 1s ease-in-out infinite;
+}
+
+/* Exception to the "no custom CSS" rule (see CLAUDE.md): the hand next to the
+   chevron stack needs a repeating press-then-slide-up-and-fade (a brief
+   scale-down "click" before the translate + opacity swipe) to read as a
+   press-and-drag gesture, not just a floating slide. */
+@keyframes hand-swipe {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  12% {
+    transform: translateY(0) scale(0.85);
+  }
+  24% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-440px) scale(1);
+  }
+}
+
+.animate-hand-swipe {
+  animation: hand-swipe 1.8s ease-in-out infinite;
+}
+
+/* Exception to the "no custom CSS" rule (see CLAUDE.md): the win-reveal pop
+   needs a one-shot overshoot-then-settle bounce (grow past 100% then ease
+   back), which Tailwind's plain scale-100/scale-0 + transition can't express
+   since a transition only interpolates linearly along one easing curve with
+   no overshoot keyframe in between. */
+@keyframes win-pop {
+  0% {
+    scale: 0;
+  }
+  60% {
+    scale: 1.08;
+  }
+  80% {
+    scale: 0.96;
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+.animate-win-pop {
+  animation: win-pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* Exception to the "no custom CSS" rule (see CLAUDE.md): the discount badge
+   needs a smooth (no overshoot) fade+scale entrance, distinct from the
+   bouncy win-pop above — a plain ease curve with no keyframe past 100%. */
+@keyframes fade-scale-in {
+  0% {
+    opacity: 0;
+    scale: 0.85;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.animate-fade-scale-in {
+  animation: fade-scale-in 500ms ease-out both;
+}
+
+/* Exception to the "no custom CSS" rule (see CLAUDE.md): the win-reveal's
+   sunburst ray spins continuously (no entrance pop, just appears and spins),
+   which needs a `rotate`-only keyframe Tailwind's utilities don't offer. */
+@keyframes ray-spin {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+.animate-ray {
+  animation: ray-spin 12s linear infinite;
+}
+
+/* Exception to the "no custom CSS" rule (see CLAUDE.md): the win-reveal's
+   "Congratulations!" text slides in (distinct from the product/discount pop),
+   which needs a translate+opacity keyframe Tailwind's utilities don't offer
+   as a one-shot entrance. */
+@keyframes slide-in-down {
+  0% {
+    translate: -50% -70px;
+    opacity: 0;
+  }
+  100% {
+    translate: -50% 0;
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in-down 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
